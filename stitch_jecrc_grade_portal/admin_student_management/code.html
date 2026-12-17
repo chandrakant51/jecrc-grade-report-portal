@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management — Admin | JECRC Grade Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#102D50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#102D50',
+        'secondary': '#245B91',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EAF1FF',
+        'on-secondary-container': '#003259',
+        'accent': '#4B83C3',
+        'on-accent': '#001834',
+        'background': '#F4F7FB',
+        'on-background': '#0B1C30',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1C30',
+        'surface-container-low': '#FDFCFF',
+        'surface-container': '#F4F7FB',
+        'surface-container-high': '#E0E2EB',
+        'surface-variant': '#EBF1FF',
+        'on-surface-variant': '#38485D',
+        'outline': '#68788F',
+        'outline-variant': '#E0E2EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F8EE',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-primary/40 z-30 lg:hidden"></div>
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-[1024px] -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded bg-primary-container p-1 flex items-center justify-center shrink-0">
+              <img src="images/image_1.png" alt="JECRC Crest" class="w-full h-full object-contain rounded-sm">
+            </div>
+            <div>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-primary leading-tight">JECRC Portal</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Admin Console</p>
+            </div>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Admin Navigation" class="flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#students" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Students</span>
+          </a>
+          <a href="../admin-teachers/AdminTeachers.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Teachers</span>
+          </a>
+          <a href="../admin-departments/AdminDepartments.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Departments</span>
+          </a>
+          <a href="../admin-courses/AdminCoursesSubjects.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Courses &amp; Subjects</span>
+          </a>
+          <a href="../admin-exams/AdminExaminations.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Examinations</span>
+          </a>
+          <a href="../admin-marks-approval/AdminMarksApproval.html" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Marks Approval</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">14</span>
+            </span>
+          </a>
+          <a href="../admin-results/AdminResultPublication.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">workspace_premium</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Result Publication</span>
+          </a>
+          <a href="../admin-reports/AdminReports.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reports</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-5 border-t border-outline-variant flex flex-col gap-1">
+        <a href="../admin-settings/AdminNotificationsSettings.html" class="flex items-center gap-3 px-3.5 py-2 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Notifications &amp; Settings</span>
+        </a>
+        <p data-design-text-token="body-sm" class="px-3.5 pt-3 text-body-sm text-on-surface-variant">Developed by Chandrakant Sharma</p>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="relative w-full max-w-md hidden sm:flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant absolute left-3.5 text-title-lg pointer-events-none">search</span>
+            <input id="student-search" type="search" placeholder="Search by enrollment ID, name, or email..." class="w-full rounded border border-outline-variant bg-surface-container pl-10 pr-3.5 py-2 text-body-md text-on-surface placeholder:text-outline focus:bg-surface focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-primary-container hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+          </button>
+          <div class="h-6 w-px bg-outline-variant hidden sm:block" aria-hidden="true"></div>
+          <div class="flex items-center gap-3">
+            <img src="images/image_2.png" alt="Dr. Rajeshwar Mathur" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0">
+            <div class="hidden md:block">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">Dr. Rajeshwar Mathur</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Controller of Exams</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">Student Management</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Manage student enrollments, branch/semester assignments, and academic records.</p>
+          </div>
+          <button id="add-student-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Student</span>
+          </button>
+        </section>
+
+        <!-- Branch, Semester & Section Filter Bar -->
+        <section class="bg-surface rounded-md border border-outline-variant p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="branch-filter" aria-label="Filter by Branch" class="rounded border border-outline-variant bg-surface-container px-3 py-2 text-body-sm text-on-surface focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">All Branches</option>
+              <option value="CSE">B.Tech CSE</option>
+              <option value="IT">B.Tech IT</option>
+              <option value="ECE">B.Tech ECE</option>
+              <option value="ME">B.Tech ME</option>
+            </select>
+            <select id="sem-filter" aria-label="Filter by Semester" class="rounded border border-outline-variant bg-surface-container px-3 py-2 text-body-sm text-on-surface focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">All Semesters</option>
+              <option value="Sem VI">Semester VI</option>
+              <option value="Sem IV">Semester IV</option>
+              <option value="Sem II">Semester II</option>
+            </select>
+            <select id="sec-filter" aria-label="Filter by Section" class="rounded border border-outline-variant bg-surface-container px-3 py-2 text-body-sm text-on-surface focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">All Sections</option>
+              <option value="A">Section A</option>
+              <option value="B">Section B</option>
+            </select>
+          </div>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">Showing 4 of 4,820 students</p>
+        </section>
+
+        <!-- Students Table + Selected Student Academic History Drawer Card -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <article class="lg:col-span-8 bg-surface rounded-md border border-outline-variant shadow-sm overflow-hidden">
+            <div class="w-full overflow-x-auto" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Student</span></th>
+                    <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Branch &amp; Sem</span></th>
+                    <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">CGPA</span></th>
+                    <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                    <th scope="col" class="px-5 py-3.5 text-on-surface-variant text-right"><span data-design-text-token="label-md" class="font-label text-label-md">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="student-rows" class="divide-y divide-outline-variant">
+                  <tr data-branch="CSE" data-sem="Sem VI" data-sec="A" class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-5 py-4">
+                      <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Aarav Sharma</p>
+                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">23EJCCS042 • Sec A</p>
+                    </td>
+                    <td class="px-5 py-4">
+                      <p data-design-text-token="body-md" class="text-body-md text-on-surface">B.Tech CSE</p>
+                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Sem VI</p>
+                    </td>
+                    <td class="px-5 py-4 tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">8.92</span></td>
+                    <td class="px-5 py-4 whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+                      </span>
+                    </td>
+                    <td class="px-5 py-4 text-right whitespace-nowrap">
+                      <button type="button" class="px-3 py-1.5 rounded border border-outline-variant text-primary font-label text-label-md hover:bg-primary-container">Edit</button>
+                    </td>
+                  </tr>
+                  <tr data-branch="IT" data-sem="Sem VI" data-sec="B" class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-5 py-4">
+                      <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Priya Choudhary</p>
+                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">23EJCIT019 • Sec B</p>
+                    </td>
+                    <td class="px-5 py-4">
+                      <p data-design-text-token="body-md" class="text-body-md text-on-surface">B.Tech IT</p>
+                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Sem VI</p>
+                    </td>
+                    <td class="px-5 py-4 tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">9.14</span></td>
+                    <td class="px-5 py-4 whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+                      </span>
+                    </td>
+                    <td class="px-5 py-4 text-right whitespace-nowrap">
+                      <button type="button" class="px-3 py-1.5 rounded border border-outline-variant text-primary font-label text-label-md hover:bg-primary-container">Edit</button>
+                    </td>
+                  </tr>
+                  <tr data-branch="ECE" data-sem="Sem IV" data-sec="A" class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-5 py-4">
+                      <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Rohan Verma</p>
+                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">24EJCEC088 • Sec A</p>
+                    </td>
+                    <td class="px-5 py-4">
+                      <p data-design-text-token="body-md" class="text-body-md text-on-surface">B.Tech ECE</p>
+                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Sem IV</p>
+                    </td>
+                    <td class="px-5 py-4 tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">7.68</span></td>
+                    <td class="px-5 py-4 whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Backlog (1)</span>
+                      </span>
+                    </td>
+                    <td class="px-5 py-4 text-right whitespace-nowrap">
+                      <button type="button" class="px-3 py-1.5 rounded border border-outline-variant text-primary font-label text-label-md hover:bg-primary-container">Edit</button>
+                    </td>
+                  </tr>
+                  <tr data-branch="ME" data-sem="Sem II" data-sec="A" class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-5 py-4">
+                      <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ananya Gupta</p>
+                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">25EJCME011 • Sec A</p>
+                    </td>
+                    <td class="px-5 py-4">
+                      <p data-design-text-token="body-md" class="text-body-md text-on-surface">B.Tech ME</p>
+                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Sem II</p>
+                    </td>
+                    <td class="px-5 py-4 tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">8.45</span></td>
+                    <td class="px-5 py-4 whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+                      </span>
+                    </td>
+                    <td class="px-5 py-4 text-right whitespace-nowrap">
+                      <button type="button" class="px-3 py-1.5 rounded border border-outline-variant text-primary font-label text-label-md hover:bg-primary-container">Edit</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Student Profile & Academic History Panel -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 bg-surface rounded-md border border-outline-variant p-6 shadow-sm flex flex-col gap-5">
+            <header class="flex items-center gap-3.5 pb-4 border-b border-outline-variant">
+              <img src="images/image_3.png" alt="Aarav Sharma" class="w-12 h-12 rounded-full object-cover border border-outline-variant shrink-0">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Aarav Sharma</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">23EJCCS042 • B.Tech CSE (Sem VI)</p>
+              </div>
+            </header>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded bg-surface-container border border-outline-variant">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Overall CGPA</p>
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">8.92</p>
+              </div>
+              <div class="p-3 rounded bg-surface-container border border-outline-variant">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Credits Earned</p>
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">128 / 160</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Academic History</h3>
+              <div class="flex items-center justify-between text-body-sm py-1.5 border-b border-outline-variant">
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Semester V (2026)</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">SGPA 9.05 • Pass</span>
+              </div>
+              <div class="flex items-center justify-between text-body-sm py-1.5 border-b border-outline-variant">
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Semester IV (2025)</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">SGPA 8.84 • Pass</span>
+              </div>
+              <div class="flex items-center justify-between text-body-sm py-1.5">
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Semester III (2025)</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">SGPA 8.76 • Pass</span>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+      if (openBtn) openBtn.addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; });
+      if (closeBtn) closeBtn.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+      if (backdrop) backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+
+      var search = document.getElementById('student-search');
+      var branch = document.getElementById('branch-filter');
+      var sem = document.getElementById('sem-filter');
+      var sec = document.getElementById('sec-filter');
+      function applyFilters() {
+        var q = (search.value || '').toLowerCase();
+        document.querySelectorAll('#student-rows tr').forEach(function (tr) {
+          var ok = (branch.value === 'all' || tr.dataset.branch === branch.value) &&
+                   (sem.value === 'all' || tr.dataset.sem === sem.value) &&
+                   (sec.value === 'all' || tr.dataset.sec === sec.value) &&
+                   (!q || tr.textContent.toLowerCase().indexOf(q) !== -1);
+          tr.hidden = !ok;
+        });
+      }
+      [search, branch, sem, sec].forEach(function (el) { if (el) el.addEventListener('input', applyFilters); });
+    })();
+  </script>
+
+
+</body></html>

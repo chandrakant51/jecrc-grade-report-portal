@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Grade Portal — JECRC Foundation College</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#102D50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#102D50',
+        'secondary': '#245B91',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EAF1FF',
+        'on-secondary-container': '#003259',
+        'accent': '#4B83C3',
+        'on-accent': '#001834',
+        'background': '#F4F7FB',
+        'on-background': '#0B1C30',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1C30',
+        'surface-container-low': '#FDFCFF',
+        'surface-container': '#F4F7FB',
+        'surface-container-high': '#E0E2EB',
+        'surface-variant': '#EBF1FF',
+        'on-surface-variant': '#38485D',
+        'outline': '#68788F',
+        'outline-variant': '#E0E2EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F8EE',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Brand & Campus Panel -->
+    <aside class="relative hidden lg:flex lg:col-span-6 xl:col-span-6 bg-primary text-on-primary flex-col justify-between p-10 xl:p-14 overflow-hidden min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Campus Background Image with Navy Scrim -->
+      <img src="images/image_1.png" alt="JECRC Foundation College Campus" class="absolute inset-0 w-full h-full object-cover opacity-25">
+      <div class="absolute inset-0 bg-primary/80" aria-hidden="true"></div>
+
+      <!-- Top Brand Lockup -->
+      <header class="relative z-10 flex items-center gap-4">
+        <div class="w-14 h-14 rounded-md bg-surface p-1.5 shadow-sm flex items-center justify-center shrink-0">
+          <img src="images/image_2.png" alt="JECRC Foundation College Crest" class="w-full h-full object-contain rounded-sm">
+        </div>
+        <div>
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary tracking-tight">JECRC Foundation College</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-primary-container">Jaipur Engineering College &amp; Research Centre</p>
+        </div>
+      </header>
+
+      <!-- Center Institutional Value Proposition -->
+      <div class="relative z-10 max-w-lg flex flex-col gap-6 my-auto py-8">
+        <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-secondary/80 border border-accent/40">
+          <span class="material-symbols-outlined text-body-md text-on-primary" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Unified Examination &amp; Grade System</span>
+        </div>
+
+        <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-primary text-balance">
+          Academic Excellence, Transparently Measured.
+        </h2>
+
+        <p data-design-text-token="body-lg" class="text-body-lg text-primary-container text-pretty leading-relaxed">
+          One secure sign-in for Administrators, Faculty, and Students. Access real-time marks entry, controller approvals, SGPA/CGPA analytics, and official A4 marksheets.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="rounded-md bg-secondary/50 border border-accent/30 p-4 flex items-start gap-3">
+            <span class="material-symbols-outlined text-primary-container text-title-lg shrink-0" aria-hidden="true">auto_awesome</span>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Auto Role Routing</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-primary-container">Automatically directs you to Admin, Teacher, or Student workspace.</p>
+            </div>
+          </div>
+          <div class="rounded-md bg-secondary/50 border border-accent/30 p-4 flex items-start gap-3">
+            <span class="material-symbols-outlined text-primary-container text-title-lg shrink-0" aria-hidden="true">description</span>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Official Marksheets</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-primary-container">Automated grade calculation with verified A4 PDF transcripts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Attribution -->
+      <footer class="relative z-10 flex items-center justify-between gap-4 pt-6 border-t border-secondary/60">
+        <p data-design-text-token="body-sm" class="text-body-sm text-primary-container">
+          JECRC GRADE PORTAL • Session 2026-27
+        </p>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary">
+          Developed by: Chandrakant Sharma
+        </p>
+      </footer>
+    </aside>
+
+    <!-- Right Login Form Panel -->
+    <main class="lg:col-span-6 xl:col-span-6 flex flex-col justify-between bg-background p-6 sm:p-10 lg:p-14 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Mobile/Tablet Top Brand Header -->
+      <div class="flex lg:hidden items-center gap-3 pb-6">
+        <div class="w-11 h-11 rounded bg-surface border border-outline-variant p-1 flex items-center justify-center shrink-0">
+          <img src="images/image_2.png" alt="JECRC Foundation College Crest" class="w-full h-full object-contain">
+        </div>
+        <div>
+          <p data-design-text-token="title-md" class="font-headline text-title-md text-primary">JECRC Foundation College</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">JECRC Grade Portal</p>
+        </div>
+      </div>
+
+      <!-- Centered Auth Card -->
+      <div class="w-full max-w-md mx-auto my-auto">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-md border border-outline-variant p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+          <header class="flex flex-col gap-1.5">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">
+              College Grade Portal
+            </h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+              Sign in with your JECRC Foundation College email. Your role is identified automatically.
+            </p>
+          </header>
+
+          <!-- Role Detection Status Banner (Hidden until submit) -->
+          <div id="auth-status-banner" hidden role="status" class="rounded bg-primary-container border border-accent/40 px-4 py-3 flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+            <p id="auth-status-text" data-design-text-token="body-sm" class="text-body-sm text-on-primary-container"></p>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="flex flex-col gap-4" novalidate>
+
+            <!-- Email Input -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">College Email Address</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant absolute left-3.5 text-title-lg pointer-events-none">mail</span>
+                <input id="email-input" type="email" required autocomplete="email" inputmode="email" placeholder="name@jecrc.ac.in" class="w-full rounded border border-outline-variant bg-surface pl-10 pr-3.5 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:outline-none focus:ring-2 focus:ring-accent/30">
+              </div>
+            </label>
+
+            <!-- Password Input with Show/Hide Toggle -->
+            <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+              <label for="password-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant absolute left-3.5 text-title-lg pointer-events-none">lock</span>
+                <input id="password-input" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full rounded border border-outline-variant bg-surface pl-10 pr-11 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:outline-none focus:ring-2 focus:ring-accent/30">
+                <button id="toggle-password-btn" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-2.5 inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-primary hover:bg-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="remember-me" type="checkbox" class="rounded border-outline text-primary focus:ring-accent">
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Remember me</span>
+              </label>
+              <a href="#forgot-password" id="forgot-password-link" class="font-label text-label-md text-secondary hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Forgot password?</span>
+              </a>
+            </div>
+
+            <!-- Primary Login Button -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 active:bg-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to Portal</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+
+          <!-- Divider -->
+          <div class="relative flex items-center py-1">
+            <div class="flex-grow border-t border-outline-variant"></div>
+            <span data-design-text-token="body-sm" class="shrink mx-3 text-body-sm text-on-surface-variant">or continue with</span>
+            <div class="flex-grow border-t border-outline-variant"></div>
+          </div>
+
+          <!-- Continue with Google -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="google-signin-btn" class="w-full inline-flex items-center justify-center gap-3 px-5 py-2.5 rounded bg-surface text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+            </svg>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue with Google</span>
+          </button>
+
+          <!-- Institutional Help Note -->
+          <div class="pt-2 border-t border-outline-variant flex items-center justify-between gap-2 text-body-sm text-on-surface-variant">
+            <span data-design-text-token="body-sm">Single sign-on for Admin, Faculty &amp; Students</span>
+            <span class="material-symbols-outlined text-secondary text-title-md shrink-0" aria-hidden="true">shield_lock</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Mobile/Tablet Footer Attribution -->
+      <footer class="pt-6 text-center text-body-sm text-on-surface-variant">
+        <span data-design-text-token="body-sm">© 2026 JECRC Foundation College • Developed by: Chandrakant Sharma</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var passwordInput = document.getElementById('password-input');
+      var toggleBtn = document.getElementById('toggle-password-btn');
+      var toggleIcon = document.getElementById('toggle-password-icon');
+      var loginForm = document.getElementById('login-form');
+      var emailInput = document.getElementById('email-input');
+      var statusBanner = document.getElementById('auth-status-banner');
+      var statusText = document.getElementById('auth-status-text');
+      var googleBtn = document.getElementById('google-signin-btn');
+
+      if (toggleBtn && passwordInput && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isHidden = passwordInput.type === 'password';
+          passwordInput.type = isHidden ? 'text' : 'password';
+          toggleIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+          toggleBtn.setAttribute('aria-pressed', String(isHidden));
+        });
+      }
+
+      function detectRole(email) {
+        var normalized = (email || '').trim().toLowerCase();
+        if (normalized.indexOf('admin') !== -1 || normalized.indexOf('coe') !== -1) {
+          return 'Admin Dashboard';
+        }
+        if (normalized.indexOf('faculty') !== -1 || normalized.indexOf('teacher') !== -1 || normalized.indexOf('prof') !== -1) {
+          return 'Teacher Dashboard';
+        }
+        return 'Student Dashboard';
+      }
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var email = emailInput.value.trim();
+          var pwd = passwordInput.value.trim();
+          if (!email || !pwd) {
+            statusBanner.hidden = false;
+            statusText.textContent = 'Please enter your JECRC email address and password.';
+            return;
+          }
+          var target = detectRole(email);
+          statusBanner.hidden = false;
+          statusText.textContent = 'Account verified. Redirecting automatically to ' + target + '...';
+        });
+      }
+
+      if (googleBtn) {
+        googleBtn.addEventListener('click', function () {
+          statusBanner.hidden = false;
+          statusText.textContent = 'Google Workspace (@jecrc.ac.in) verified. Detecting role and redirecting...';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — JECRC Grade Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#102D50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#102D50',
+        'secondary': '#245B91',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EAF1FF',
+        'on-secondary-container': '#003259',
+        'accent': '#4B83C3',
+        'on-accent': '#001834',
+        'background': '#F4F7FB',
+        'on-background': '#0B1C30',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1C30',
+        'surface-container-low': '#FDFCFF',
+        'surface-container': '#F4F7FB',
+        'surface-container-high': '#E0E2EB',
+        'surface-variant': '#EBF1FF',
+        'on-surface-variant': '#38485D',
+        'outline': '#68788F',
+        'outline-variant': '#E0E2EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F8EE',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-primary/40 z-30 lg:hidden"></div>
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-[1024px] -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded bg-primary-container p-1 flex items-center justify-center shrink-0"><img src="images/image_1.png" alt="JECRC Crest" class="w-full h-full object-contain rounded-sm"></div>
+            <div><p data-design-text-token="title-md" class="font-headline text-title-md text-primary leading-tight">JECRC Portal</p><p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Student Console</p></div>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span></button>
+        </div>
+        <nav aria-label="Student Navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span></a>
+          <a href="../student-profile/StudentProfile.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span><span data-design-text-token="label-lg" class="font-label text-label-lg">My Profile</span></a>
+          <a href="../student-results/StudentResults.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">grading</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Semester Results</span></a>
+          <a href="../student-analytics/StudentAnalytics.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span><span data-design-text-token="label-lg" class="font-label text-label-lg">SGPA &amp; CGPA</span></a>
+          <a href="../student-history/StudentHistory.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">history_edu</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Result History</span></a>
+          <a href="../student-marksheet/StudentMarksheet.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">picture_as_pdf</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Download Marksheet</span></a>
+        </nav>
+      </div>
+      <div class="p-5 border-t border-outline-variant flex flex-col gap-1">
+        <a href="../student-settings/StudentNotificationsSettings.html" class="flex items-center gap-3 px-3.5 py-2 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Notifications &amp; Settings</span></a>
+        <p data-design-text-token="body-sm" class="px-3.5 pt-3 text-body-sm text-on-surface-variant">Developed by Chandrakant Sharma</p>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span></button>
+          <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Student Academic Portal</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-primary-container hover:text-primary"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span></button>
+          <div class="h-6 w-px bg-outline-variant hidden sm:block" aria-hidden="true"></div>
+          <div class="flex items-center gap-3">
+            <img src="images/image_2.png" alt="Aarav Sharma" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0">
+            <div class="hidden md:block"><p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">Aarav Sharma</p><p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">23EJCCS042</p></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">Welcome, Aarav Sharma</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">B.Tech Computer Science &amp; Engineering • Semester VI (Section A)</p>
+          </div>
+          <a href="../student-marksheet/StudentMarksheet.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Download PDF Marksheet</span>
+          </a>
+        </section>
+
+        <!-- 4 Student Academic KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-md border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-3">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Latest SGPA (Sem V)</span>
+            <div class="flex items-center justify-between"><p data-design-text-token="display-lg" class="font-headline text-display-lg text-primary tabular-nums">9.05</p><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Pass</span></div>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-md border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-3">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Overall CGPA</span>
+            <div class="flex items-center justify-between"><p data-design-text-token="display-lg" class="font-headline text-display-lg text-secondary tabular-nums">8.92</p><span class="font-label text-label-sm text-success">Honours</span></div>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-md border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-3">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Current Semester</span>
+            <div class="flex items-center justify-between"><p data-design-text-token="display-lg" class="font-headline text-display-lg text-primary tabular-nums">Sem VI</p><span class="font-label text-label-sm text-on-surface-variant">2026-27</span></div>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-md border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-3">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Credits Earned</span>
+            <div class="flex items-center justify-between"><p data-design-text-token="display-lg" class="font-headline text-display-lg text-primary tabular-nums">128</p><span class="font-label text-label-sm text-on-surface-variant">of 160</span></div>
+          </article>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- SGPA Progression Chart -->
+          <article class="lg:col-span-7 bg-surface rounded-md border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+            <header class="flex items-center justify-between">
+              <div><h2 class="font-headline text-title-lg text-on-surface">Academic Performance (SGPA)</h2><p class="text-body-sm text-on-surface-variant">Semester I – V progression</p></div>
+              <a href="../student-analytics/StudentAnalytics.html" class="font-label text-label-md text-secondary hover:underline">Full Analytics</a>
+            </header>
+            <svg viewBox="0 0 560 180" class="w-full h-44 overflow-visible" role="img" aria-label="SGPA progression chart from 8.65 to 9.05">
+              <line x1="30" y1="30" x2="540" y2="30" stroke="#E0E2EB" stroke-dasharray="4 4"></line>
+              <line x1="30" y1="90" x2="540" y2="90" stroke="#E0E2EB" stroke-dasharray="4 4"></line>
+              <line x1="30" y1="150" x2="540" y2="150" stroke="#E0E2EB"></line>
+              <path d="M 60 95 L 170 84 L 280 78 L 390 68 L 500 45" fill="none" stroke="#245B91" stroke-width="3" stroke-linecap="round"></path>
+              <circle cx="60" cy="95" r="5" fill="#FFFFFF" stroke="#245B91" stroke-width="2.5"></circle>
+              <circle cx="170" cy="84" r="5" fill="#FFFFFF" stroke="#245B91" stroke-width="2.5"></circle>
+              <circle cx="280" cy="78" r="5" fill="#FFFFFF" stroke="#245B91" stroke-width="2.5"></circle>
+              <circle cx="390" cy="68" r="5" fill="#FFFFFF" stroke="#245B91" stroke-width="2.5"></circle>
+              <circle cx="500" cy="45" r="6" fill="#102D50" stroke="#FFFFFF" stroke-width="2.5"></circle>
+              <text x="60" y="170" text-anchor="middle" fill="#38485D" font-size="11" font-family="Inter, sans-serif">Sem I (8.65)</text>
+              <text x="170" y="170" text-anchor="middle" fill="#38485D" font-size="11" font-family="Inter, sans-serif">Sem II (8.72)</text>
+              <text x="280" y="170" text-anchor="middle" fill="#38485D" font-size="11" font-family="Inter, sans-serif">Sem III (8.76)</text>
+              <text x="390" y="170" text-anchor="middle" fill="#38485D" font-size="11" font-family="Inter, sans-serif">Sem IV (8.84)</text>
+              <text x="500" y="170" text-anchor="middle" fill="#102D50" font-weight="600" font-size="11" font-family="Inter, sans-serif">Sem V (9.05)</text>
+            </svg>
+          </article>
+
+          <!-- Recent Results & Notifications -->
+          <article class="lg:col-span-5 bg-surface rounded-md border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-title-lg text-on-surface">Recent Notifications</h2>
+            <div class="divide-y divide-outline-variant">
+              <div class="py-3"><p class="font-label text-label-md text-primary">Semester V Official Marksheet Published</p><p class="text-body-sm text-on-surface-variant">Available for A4 PDF download.</p></div>
+              <div class="py-3"><p class="font-label text-label-md text-on-surface">Semester VI End-Term Exams Completed</p><p class="text-body-sm text-on-surface-variant">Results under COE verification.</p></div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var s = document.getElementById('app-sidebar'), b = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn')?.addEventListener('click', function () { s.classList.remove('-translate-x-full'); b.hidden = false; });
+      document.getElementById('close-sidebar-btn')?.addEventListener('click', function () { s.classList.add('-translate-x-full'); b.hidden = true; });
+      b?.addEventListener('click', function () { s.classList.add('-translate-x-full'); b.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

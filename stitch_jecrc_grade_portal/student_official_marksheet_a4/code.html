@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official Marksheet (A4) — Student | JECRC Grade Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#102D50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#102D50',
+        'secondary': '#245B91',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EAF1FF',
+        'on-secondary-container': '#003259',
+        'accent': '#4B83C3',
+        'on-accent': '#001834',
+        'background': '#F4F7FB',
+        'on-background': '#0B1C30',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1C30',
+        'surface-container-low': '#FDFCFF',
+        'surface-container': '#F4F7FB',
+        'surface-container-high': '#E0E2EB',
+        'surface-variant': '#EBF1FF',
+        'on-surface-variant': '#38485D',
+        'outline': '#68788F',
+        'outline-variant': '#E0E2EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F8EE',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-primary/40 z-30 lg:hidden"></div>
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-[1024px] -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded bg-primary-container p-1 flex items-center justify-center shrink-0"><img src="images/image_1.png" alt="JECRC Crest" class="w-full h-full object-contain rounded-sm"></div>
+            <div><p data-design-text-token="title-md" class="font-headline text-title-md text-primary leading-tight">JECRC Portal</p><p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Student Console</p></div>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span></button>
+        </div>
+        <nav aria-label="Student Navigation" class="flex flex-col gap-1">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span></a>
+          <a href="../student-profile/StudentProfile.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span><span data-design-text-token="label-lg" class="font-label text-label-lg">My Profile</span></a>
+          <a href="../student-results/StudentResults.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">grading</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Semester Results</span></a>
+          <a href="../student-analytics/StudentAnalytics.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span><span data-design-text-token="label-lg" class="font-label text-label-lg">SGPA &amp; CGPA</span></a>
+          <a href="../student-history/StudentHistory.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">history_edu</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Result History</span></a>
+          <a href="#marksheet" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">picture_as_pdf</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Download Marksheet</span></a>
+        </nav>
+      </div>
+      <div class="p-5 border-t border-outline-variant flex flex-col gap-1">
+        <a href="../student-settings/StudentNotificationsSettings.html" class="flex items-center gap-3 px-3.5 py-2 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Notifications &amp; Settings</span></a>
+        <p data-design-text-token="body-sm" class="px-3.5 pt-3 text-body-sm text-on-surface-variant">Developed by Chandrakant Sharma</p>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span></button>
+          <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Official A4 Marksheet Preview</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Download PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 lg:p-10 max-w-5xl w-full mx-auto">
+        <!-- Official A4 Sheet Container -->
+        <article class="bg-surface border-2 border-primary rounded-md p-8 sm:p-10 shadow-sm flex flex-col gap-6">
+          <header class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b-2 border-primary">
+            <div class="flex items-center gap-4">
+              <img src="images/image_1.png" alt="JECRC Foundation College Crest" class="w-16 h-16 object-contain">
+              <div>
+                <h1 class="font-headline text-headline-md text-primary">JECRC FOUNDATION COLLEGE</h1>
+                <p class="text-body-sm text-on-surface-variant">Jaipur Engineering College &amp; Research Centre • Accredited Academic Transcript</p>
+              </div>
+            </div>
+            <div class="text-center sm:text-right">
+              <p class="font-label text-label-md text-primary">STATEMENT OF GRADES</p>
+              <p class="text-body-sm text-on-surface-variant tabular-nums">Serial No: JEC/2026/05/04218</p>
+            </div>
+          </header>
+
+          <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-surface-container p-4 rounded border border-outline-variant text-body-sm">
+            <div><span class="text-on-surface-variant">Student Name:</span> <strong class="text-on-surface">Aarav Sharma</strong></div>
+            <div><span class="text-on-surface-variant">Enrollment No.:</span> <strong class="text-primary tabular-nums">23EJCCS042</strong></div>
+            <div><span class="text-on-surface-variant">Programme:</span> <strong class="text-on-surface">B.Tech (Computer Science &amp; Engg.)</strong></div>
+            <div><span class="text-on-surface-variant">Semester / Session:</span> <strong class="text-on-surface">Semester V • 2025-26</strong></div>
+          </section>
+
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse border border-outline-variant text-body-sm tabular-nums">
+              <thead class="bg-primary text-on-primary">
+                <tr>
+                  <th class="px-4 py-2.5 border border-primary">Code</th>
+                  <th class="px-4 py-2.5 border border-primary">Course Title</th>
+                  <th class="px-4 py-2.5 border border-primary">Credits</th>
+                  <th class="px-4 py-2.5 border border-primary">Marks</th>
+                  <th class="px-4 py-2.5 border border-primary">Grade</th>
+                  <th class="px-4 py-2.5 border border-primary">Points</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr><td class="px-4 py-2.5">5CS4-01</td><td class="px-4 py-2.5">Design &amp; Analysis of Algorithms</td><td class="px-4 py-2.5">4</td><td class="px-4 py-2.5">90 / 100</td><td class="px-4 py-2.5 font-semibold">O</td><td class="px-4 py-2.5">10</td></tr>
+                <tr><td class="px-4 py-2.5">5CS4-02</td><td class="px-4 py-2.5">Computer Networks</td><td class="px-4 py-2.5">4</td><td class="px-4 py-2.5">84 / 100</td><td class="px-4 py-2.5 font-semibold">A+</td><td class="px-4 py-2.5">9</td></tr>
+                <tr><td class="px-4 py-2.5">5CS4-03</td><td class="px-4 py-2.5">Operating Systems</td><td class="px-4 py-2.5">4</td><td class="px-4 py-2.5">86 / 100</td><td class="px-4 py-2.5 font-semibold">A+</td><td class="px-4 py-2.5">9</td></tr>
+                <tr><td class="px-4 py-2.5">5CS4-21</td><td class="px-4 py-2.5">Algorithms &amp; OS Lab</td><td class="px-4 py-2.5">2</td><td class="px-4 py-2.5">47 / 50</td><td class="px-4 py-2.5 font-semibold">O</td><td class="px-4 py-2.5">10</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-3.5 rounded bg-primary-container text-primary text-center"><p class="text-body-sm">Semester SGPA</p><p class="font-headline text-title-lg tabular-nums">9.05</p></div>
+            <div class="p-3.5 rounded bg-primary-container text-primary text-center"><p class="text-body-sm">Cumulative CGPA</p><p class="font-headline text-title-lg tabular-nums">8.92</p></div>
+            <div class="p-3.5 rounded bg-success-container text-on-success-container text-center"><p class="text-body-sm">Final Result</p><p class="font-headline text-title-lg">PASS</p></div>
+          </section>
+
+          <footer class="pt-6 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4 text-body-sm text-on-surface-variant">
+            <p>Date of Issue: 18 Jun 2026 • JECRC Grade Portal</p>
+            <div class="text-center sm:text-right">
+              <p class="font-semibold text-primary">Dr. Rajeshwar Mathur</p>
+              <p>Controller of Examinations, JECRC Foundation</p>
+            </div>
+          </footer>
+        </article>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var s = document.getElementById('app-sidebar'), b = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn')?.addEventListener('click', function () { s.classList.remove('-translate-x-full'); b.hidden = false; });
+      document.getElementById('close-sidebar-btn')?.addEventListener('click', function () { s.classList.add('-translate-x-full'); b.hidden = true; });
+      b?.addEventListener('click', function () { s.classList.add('-translate-x-full'); b.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

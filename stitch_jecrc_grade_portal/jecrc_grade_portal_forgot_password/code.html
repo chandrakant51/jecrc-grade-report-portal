@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot Password — JECRC Grade Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#102D50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#102D50',
+        'secondary': '#245B91',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EAF1FF',
+        'on-secondary-container': '#003259',
+        'accent': '#4B83C3',
+        'on-accent': '#001834',
+        'background': '#F4F7FB',
+        'on-background': '#0B1C30',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1C30',
+        'surface-container-low': '#FDFCFF',
+        'surface-container': '#F4F7FB',
+        'surface-container-high': '#E0E2EB',
+        'surface-variant': '#EBF1FF',
+        'on-surface-variant': '#38485D',
+        'outline': '#68788F',
+        'outline-variant': '#E0E2EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F8EE',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Brand Panel -->
+    <aside class="relative hidden lg:flex lg:col-span-6 bg-primary text-on-primary flex-col justify-between p-10 xl:p-14 overflow-hidden min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <img src="images/image_1.png" alt="JECRC Foundation College Campus" class="absolute inset-0 w-full h-full object-cover opacity-25">
+      <div class="absolute inset-0 bg-primary/80" aria-hidden="true"></div>
+      <header class="relative z-10 flex items-center gap-4">
+        <div class="w-14 h-14 rounded-md bg-surface p-1.5 shadow-sm flex items-center justify-center shrink-0">
+          <img src="images/image_2.png" alt="JECRC Foundation College Crest" class="w-full h-full object-contain rounded-sm">
+        </div>
+        <div>
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">JECRC Foundation College</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-primary-container">Jaipur Engineering College &amp; Research Centre</p>
+        </div>
+      </header>
+      <div class="relative z-10 max-w-lg flex flex-col gap-5 my-auto py-8">
+        <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-secondary/80 border border-accent/40">
+          <span class="material-symbols-outlined text-body-md text-on-primary" aria-hidden="true">lock_reset</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Account Recovery</span>
+        </div>
+        <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-primary text-balance">Recover Your Portal Access Securely.</h2>
+        <p data-design-text-token="body-lg" class="text-body-lg text-primary-container text-pretty leading-relaxed">
+          Enter your registered @jecrc.ac.in email or enrollment ID. We will send a time-limited verification link to reset your password.
+        </p>
+      </div>
+      <footer class="relative z-10 flex items-center justify-between gap-4 pt-6 border-t border-secondary/60">
+        <p data-design-text-token="body-sm" class="text-body-sm text-primary-container">JECRC GRADE PORTAL • Session 2026-27</p>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Developed by: Chandrakant Sharma</p>
+      </footer>
+    </aside>
+
+    <!-- Right Recovery Form -->
+    <main class="lg:col-span-6 flex flex-col justify-between bg-background p-6 sm:p-10 lg:p-14 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex lg:hidden items-center gap-3 pb-6">
+        <div class="w-11 h-11 rounded bg-surface border border-outline-variant p-1 flex items-center justify-center shrink-0">
+          <img src="images/image_2.png" alt="JECRC Crest" class="w-full h-full object-contain">
+        </div>
+        <div>
+          <p data-design-text-token="title-md" class="font-headline text-title-md text-primary">JECRC Foundation College</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">JECRC Grade Portal</p>
+        </div>
+      </div>
+
+      <div class="w-full max-w-md mx-auto my-auto">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-md border border-outline-variant p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+          <header class="flex flex-col gap-1.5">
+            <a href="../common-login/CommonLogin.html" class="inline-flex items-center gap-1.5 self-start font-label text-label-md text-secondary hover:text-primary mb-2">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Back to Sign In</span>
+            </a>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">Forgot Password</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+              Enter your institutional email or enrollment ID to receive a password reset link.
+            </p>
+          </header>
+
+          <div id="reset-sent-banner" hidden role="status" class="rounded bg-success-container border border-success/30 px-4 py-3 flex items-start gap-3">
+            <span class="material-symbols-outlined text-success text-title-lg shrink-0" aria-hidden="true">mark_email_read</span>
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-success-container">Reset Link Dispatched</p>
+              <p id="reset-sent-text" data-design-text-token="body-sm" class="text-body-sm text-on-success-container"></p>
+            </div>
+          </div>
+
+          <form id="forgot-form" class="flex flex-col gap-4" novalidate>
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">College Email or Enrollment ID</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant absolute left-3.5 text-title-lg pointer-events-none">mail</span>
+                <input id="recovery-input" type="text" required placeholder="e.g. 23EJCCS042 or name@jecrc.ac.in" class="w-full rounded border border-outline-variant bg-surface pl-10 pr-3.5 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </div>
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Send Reset Link</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+            </button>
+          </form>
+
+          <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2 text-body-sm text-on-surface-variant">
+            <span data-design-text-token="body-sm" class="text-body-sm">Need help? Contact IT Cell (Ext. 204)</span>
+            <span class="material-symbols-outlined text-secondary text-title-md shrink-0" aria-hidden="true">support_agent</span>
+          </div>
+        </article>
+      </div>
+
+      <footer class="pt-6 text-center text-body-sm text-on-surface-variant">
+        <span data-design-text-token="body-sm" class="text-body-sm">© 2026 JECRC Foundation College • Developed by: Chandrakant Sharma</span>
+      </footer>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var form = document.getElementById('forgot-form');
+      var input = document.getElementById('recovery-input');
+      var banner = document.getElementById('reset-sent-banner');
+      var text = document.getElementById('reset-sent-text');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = (input.value || '').trim() || 'your registered @jecrc.ac.in address';
+          banner.hidden = false;
+          text.textContent = 'A secure 15-minute reset link has been sent to ' + val + '.';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
